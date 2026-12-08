@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Complete Booking | Roamora</title><link href="{% static 'assets/css/style.css' %}" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"></head>
+<body>
+<div class="top"><div class="container">✈ Explore India &amp; beyond with Roamora</div></div>
+<nav class="nav"><div class="container nav-container"><a class="logo" href="{% url 'home' %}">Roam<span>ora</span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button><div class="links" id="navLinks"><a href="{% url 'home' %}">Home</a><div class="dropdown"><button class="dropdown-toggle" id="packageDropdownToggle" type="button" aria-expanded="false">Packages <span class="arrow">▼</span></button><div class="dropdown-menu" id="packageDropdown"><a href="{% url 'packages' %}">All Packages</a></div></div><a href="{% url 'legacy_blog' %}">Guide</a><a href="{% url 'contact' %}">Contact</a>{% if request.user.is_staff or request.user.is_superuser %}<a class="account-btn" href="{% url 'legacy_profile' %}">My Account</a>{% else %}<a class="account-btn" href="{% url 'legacy_profile' %}">My Account</a>{% endif %}</div></div></nav>
+<section class="section"><div class="container"><form class="form" method="post" action="{% url 'booking' %}{% if selected_tour %}?tour={{ selected_tour.slug }}{% endif %}">
+{% csrf_token %}
+<h2>Complete your booking</h2>
+{% if messages %}{% for message in messages %}<div class="panel pad" style="margin-bottom:16px">{{ message }}</div>{% endfor %}{% endif %}
+<div class="field"><label for="tour">Travel package</label><select id="tour" name="tour" required onchange="if(this.value){ window.location.href='{% url 'booking' %}?tour=' + encodeURIComponent(this.value); }"><option value="">Select a package</option>{% for tour in tours %}<option value="{{ tour.slug }}" {% if selected_tour and selected_tour.pk == tour.pk %}selected{% endif %}>{{ tour.title }} — {{ tour.destination.name }}</option>{% endfor %}</select></div>
+{% if selected_tour %}<div class="panel pad" style="margin-bottom:16px"><strong>{{ selected_tour.title }}</strong><br><span>{{ selected_tour.destination.name }} · {{ selected_tour.nights }} Nights · ₹{{ selected_tour.price }} per person</span></div>{% endif %}
+<div class="field"><label for="travel_date">Travel date</label><input id="travel_date" name="travel_date" type="date" required></div>
+<div class="field"><label for="travellers">Travellers</label><input id="travellers" name="travellers" type="number" min="1" value="2" required></div>
+<div class="field"><label for="full_name">Full name</label><input id="full_name" name="full_name" value="{{ full_name }}" required></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" value="{{ email }}" required></div>
+<div class="field"><label for="special_request">Special request</label><textarea id="special_request" name="special_request" rows="5"></textarea></div>
+<button class="btn" type="submit">Continue Booking</button>
+</form></div></section>
+<script>document.addEventListener('DOMContentLoaded',function(){var d=document.getElementById('travel_date'); if(d){d.min=new Date().toISOString().split('T')[0];}});</script>
+<script src="{% static 'assets/js/main.js' %}"></script>
+</body></html>

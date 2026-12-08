@@ -1,0 +1,23 @@
+Roamora fixes applied
+=====================
+
+1. Customer login/profile and Django Admin are separated.
+   - New registrations always create normal users (not staff/superusers).
+   - Staff/superuser accounts cannot log in through the customer login form.
+   - Staff/superuser sessions are redirected to /admin/ from customer account pages.
+   - Normal customer accounts cannot gain Django Admin access unless is_staff is enabled manually in Django Admin.
+   - Site navigation shows "Admin Panel" for staff users and "My Account" for normal users.
+   - Login preserves a safe ?next= URL for booking redirects.
+
+2. Enquiry forms now save to SQLite.
+   - Contact form saves ContactMessage records.
+   - Custom Trip form saves CustomTripRequest records.
+   - Both forms now use POST, CSRF protection, named fields and validation.
+   - Success/error messages are displayed.
+   - Enquiries appear in Django Admin under Contact messages and Custom trip requests.
+
+Run:
+  python -m pip install -r requirements.txt
+  python manage.py check
+  python manage.py migrate
+  python manage.py runserver

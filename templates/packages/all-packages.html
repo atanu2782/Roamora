@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Travel Packages | Roamora</title>
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div class="top"><div class="container">✈ Explore India &amp; beyond with Roamora</div></div>
+<nav class="nav">
+  <div class="container nav-container">
+    <a class="logo" href="{% url 'home' %}">Roam<span>ora</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <div class="links" id="navLinks">
+      <a href="{% url 'home' %}">Home</a>
+      <div class="dropdown">
+        <button class="dropdown-toggle active" id="packageDropdownToggle" type="button" aria-expanded="false">Packages <span class="arrow">▼</span></button>
+        <div class="dropdown-menu" id="packageDropdown">
+          <a href="{% url 'packages' %}">All Packages</a>
+          {% for destination in destinations %}
+            <a href="{% url 'packages' %}?destination={{ destination.slug }}">{{ destination.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <a href="{% url 'legacy_blog' %}">Travel Guide</a>
+      <a href="{% url 'legacy_contact' %}">Contact</a>
+      {% if user.is_authenticated %}
+        {% if request.user.is_staff or request.user.is_superuser %}
+          <a class="account-btn" href="{% url 'legacy_profile' %}">My Account</a>
+        {% else %}
+          <a class="account-btn" href="{% url 'legacy_profile' %}">My Profile</a>
+          <a href="{% url 'logout' %}">Logout</a>
+        {% endif %}
+      {% else %}
+        <a href="{% url 'legacy_login' %}">Login</a>
+        <a class="btn" href="{% url 'legacy_register' %}">Register</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<section class="pagehero"><div class="container"><h1>All Travel Packages</h1><p>Discover destinations and tours managed directly from your Django Admin panel.</p></div></section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-heading"><span class="section-tag">EXPLORE DESTINATIONS</span><h2>Choose where you want to go</h2><p>Every active destination added in Django Admin appears here automatically.</p></div>
+    <div class="grid g3 destination-admin-grid">
+      {% for destination in destinations %}
+      <a class="destination-admin-card js-destination-card" href="{% url 'packages' %}?destination={{ destination.slug }}" data-destination="{{ destination.name }} {{ destination.tagline }} {{ destination.description }}">
+        {% if destination.image %}<img src="{{ destination.image.url }}" alt="{{ destination.name }}">{% else %}<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="{{ destination.name }}">{% endif %}
+        <div class="destination-admin-overlay"><span>Destination</span><h3>{{ destination.name }}</h3>{% if destination.tagline %}<p>{{ destination.tagline }}</p>{% endif %}</div>
+      </a>
+      {% empty %}
+      <div class="card"><div class="pad"><h3>No destinations yet</h3><p>Add an active destination from Django Admin.</p></div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="section-tag">ROAMORA JOURNEYS</span>
+      {% if selected_destination %}<h2>{{ selected_destination.name }} Packages</h2><p>{{ selected_destination.tagline|default:"Available travel packages for this destination." }}</p>{% else %}<h2>Find your next journey</h2><p>Search active tours or choose a destination.</p>{% endif %}
+    </div>
+    <input id="packageSearch" placeholder="Search packages or destinations...">
+    {% if selected_destination %}<div class="package-filter-note"><span>Showing packages for <strong>{{ selected_destination.name }}</strong></span><a href="{% url 'packages' %}">Clear filter</a></div>{% endif %}
+    <div class="grid g3" id="packageGrid">
+      {% for tour in tours %}
+      <article class="card package-card" data-package="{{ tour.title }} {{ tour.destination.name }} {{ tour.short_description }}">
+        {% if tour.image %}<img src="{{ tour.image.url }}" alt="{{ tour.title }}">{% elif tour.destination.image %}<img src="{{ tour.destination.image.url }}" alt="{{ tour.title }}">{% else %}<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="{{ tour.destination.name }}">{% endif %}
+        <div class="pad">
+          <span class="tag">{{ tour.destination.name }}</span>
+          <h3>{{ tour.title }}</h3>
+          <p>{{ tour.short_description|default:"Hotel · Transfer · Sightseeing included" }}</p>
+          <p><strong>{{ tour.nights }} Nights</strong> · Hotel · Transfer · Sightseeing</p>
+          <div class="price">From ₹{{ tour.price }}</div>
+          <br>
+          <a class="btn" href="{% url 'tour_detail' tour.slug %}">View Details</a>
+        </div>
+      </article>
+      {% empty %}
+      <div class="card"><div class="pad"><h3>No packages available yet</h3><p>Add an active tour in Django Admin and assign it to an active destination.</p></div></div>
+      {% endfor %}
+    </div>
+    <div class="show-more-wrap" id="packageShowMoreWrap">
+      <button class="show-more-link" id="packageShowMore" type="button">Show More <i class="fa-solid fa-arrow-down"></i></button>
+    </div>
+  </div>
+</section>
+
+<script src="{% static 'assets/js/main.js' %}"></script>
+</body>
+</html>

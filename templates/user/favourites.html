@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Favourites | Roamora</title><link href="{% static 'assets/css/style.css' %}" rel="stylesheet"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+</head><body>
+<div class="top"><div class="container">✈ Explore India &amp; beyond with Roamora</div></div>
+<nav class="nav">
+<div class="container nav-container">
+<a class="logo" href="{% url 'home' %}">Roam<span>ora</span></a>
+<button aria-expanded="false" aria-label="Open navigation menu" class="menu-toggle" id="menuToggle" type="button">☰</button>
+<div class="links" id="navLinks">
+<a href="{% url 'home' %}">Home</a>
+<div class="dropdown">
+<button aria-expanded="false" class="dropdown-toggle" id="packageDropdownToggle" type="button">Packages <span class="arrow">▼</span></button>
+<div class="dropdown-menu" id="packageDropdown">
+<a href="{% url 'packages' %}">All Packages</a>
+<a href="{% url 'legacy_gangtok' %}">Gangtok</a>
+<a href="{% url 'legacy_darjeeling' %}">Darjeeling</a>
+<a href="{% url 'packages' %}#sikkim">Sikkim</a>
+<a href="{% url 'packages' %}#north-sikkim">North Sikkim</a>
+<a href="{% url 'packages' %}#jaipur">Jaipur</a>
+<a href="{% url 'packages' %}#kerala">Kerala</a>
+<a href="{% url 'packages' %}#kashmir">Kashmir</a>
+<a href="{% url 'packages' %}#goa">Goa</a>
+</div>
+</div>
+<a href="{% url 'blog' %}">Guide</a>
+<a href="{% url 'contact' %}">Contact</a>
+{% if request.user.is_authenticated %}<a class="account-btn" href="{% url 'legacy_profile' %}">My Account</a>{% else %}<button aria-haspopup="dialog" class="account-btn auth-trigger" type="button">My Account</button>{% endif %}
+
+
+</div>
+</div>
+</nav>
+<section class="account-hero"><div class="container"><span>MY ACCOUNT</span><h1>Favourite packages</h1><p>Keep the journeys you love in one place.</p></div></section>
+<section class="section account-section"><div class="container account-layout">
+<aside class="account-sidebar">
+<div class="account-mini"><div class="account-avatar">{{ request.user.username|slice:":2"|upper }}</div><div><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><span>Member account</span></div></div>
+<nav class="account-nav">
+<a href="{% url 'dashboard' %}">⌂ <span>Dashboard</span></a>
+<a href="{% url 'profile' %}">◉ <span>My Profile</span></a>
+<a href="{% url 'my_bookings' %}">▣ <span>My Bookings</span></a>
+<a href="{% url 'favourites' %}">♥ <span>Favourites</span></a>
+<a href="{% url 'home' %}">↗ <span>Explore Trips</span></a>
+</nav>
+<button class="account-logout" type="button">⇥ Sign Out</button>
+</aside>
+<main class="account-main">
+<div class="dashboard-title"><div><span class="section-tag">SAVED FOR LATER</span><h2>Your favourites</h2></div><a class="btn" href="{% url 'packages' %}">Browse more</a></div>
+<div class="grid g2 favourite-grid">
+<article class="card favourite-card"><button aria-label="Remove favourite" class="fav-remove" type="button">♥</button><img alt="" src="https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&amp;fit=crop&amp;w=900&amp;q=80"/><div class="pad"><span class="tag">Gangtok</span><h3>Gangtok Himalayan Escape</h3><p>4 Nights · Hotel · Transfer · Sightseeing</p><div class="price">From ₹18,999</div><a class="btn" href="{% url 'legacy_package_detail' %}">View package</a></div></article>
+<article class="card favourite-card"><button aria-label="Remove favourite" class="fav-remove" type="button">♥</button><img alt="" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&amp;fit=crop&amp;w=900&amp;q=80"/><div class="pad"><span class="tag">Darjeeling</span><h3>Tea &amp; Mountain Journey</h3><p>3 Nights · Breakfast · Sightseeing</p><div class="price">From ₹15,499</div><a class="btn" href="{% url 'legacy_package_detail' %}">View package</a></div></article>
+<article class="card favourite-card"><button aria-label="Remove favourite" class="fav-remove" type="button">♥</button><img alt="" src="https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?auto=format&amp;fit=crop&amp;w=900&amp;q=80"/><div class="pad"><span class="tag">Kerala</span><h3>Kerala Nature Retreat</h3><p>5 Nights · Hotel · Houseboat</p><div class="price">From ₹22,999</div><a class="btn" href="{% url 'legacy_package_detail' %}">View package</a></div></article>
+</div></main></div></section>
+<footer class="footer">
+<div class="container grid">
+<div><h2>Roamora</h2><p>Discover beautiful places, meaningful experiences and journeys made for you.</p></div>
+<div><h3>Explore</h3><a href="{% url 'packages' %}">Packages</a><a href="{% url 'custom_trip' %}">Custom Trips</a><a href="{% url 'blog' %}">Travel Guide</a></div>
+<div><h3>Support</h3><a href="{% url 'contact' %}">Contact</a><a href="{% url 'my_bookings' %}">My Bookings</a><a href="{% url 'profile' %}">My Profile</a></div>
+</div>
+<div class="footer-social-wrap">
+<div aria-label="Follow Roamora on social media" class="footer-social">
+<a aria-label="Instagram" href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+<a aria-label="Facebook" href="#" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+<a aria-label="YouTube" href="#" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+<a aria-label="LinkedIn" href="#" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+<a aria-label="WhatsApp" href="https://wa.me/919000000000" rel="noopener" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+</div>
+</footer>
+<script src="{% static 'assets/js/main.js' %}"></script><div aria-hidden="true" class="auth-modal" id="authModal">
+  <div class="auth-modal-backdrop" data-auth-close=""></div>
+  <div aria-labelledby="authModalTitle" aria-modal="true" class="auth-modal-card" role="dialog">
+    <button aria-label="Close" class="auth-close" data-auth-close="" type="button">×</button>
+    <span class="auth-kicker">ROAMORA ACCOUNT</span>
+    <h2 id="authModalTitle">Welcome to Roamora</h2>
+    <p class="auth-subtitle">Sign in to continue, or create your account.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="login" type="button">Login</button>
+      <button class="auth-tab" data-auth-tab="register" type="button">Register</button>
+    </div>
+    <form class="auth-panel active" data-auth-panel="login" method="post" action="{% url 'legacy_login' %}">
+      {% csrf_token %}
+      <label>Username or email<input name="identifier" placeholder="username or you@example.com" required type="text" autocomplete="username"/></label>
+      <label>Password<input name="password" placeholder="Your password" required type="password"/></label>
+      <button class="btn auth-submit" type="submit">Login</button>
+    </form>
+    <form class="auth-panel" data-auth-panel="register" method="post" action="{% url 'legacy_register' %}">
+      {% csrf_token %}
+      <label>Full name<input name="full_name" placeholder="Your name" required type="text"/></label>
+      <label>Username (optional)<input name="username" placeholder="Choose a username" type="text" autocomplete="username"/></label>
+      <label>Email<input name="email" placeholder="you@example.com" required type="email"/></label>
+      <label>Phone<input name="phone" placeholder="Your phone number" type="tel"/></label>
+      <label>Password<input name="password" placeholder="Create a password" required minlength="6" type="password"/></label>
+      <button class="btn auth-submit" type="submit">Create Account</button>
+    </form>
+    <p class="auth-demo-note">Your account details are securely saved in the Roamora database.</p>
+  </div>
+</div></body></html>

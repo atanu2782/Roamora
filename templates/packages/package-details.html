@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ tour.title }} | Roamora</title>
+  <link href="{% static 'assets/css/style.css' %}" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="top"><div class="container">✈ Explore India &amp; beyond with Roamora</div></div>
+<nav class="nav"><div class="container nav-container">
+  <a class="logo" href="{% url 'home' %}">Roam<span>ora</span></a>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+  <div class="links" id="navLinks">
+    <a href="{% url 'home' %}">Home</a>
+    <div class="dropdown"><button class="dropdown-toggle active" id="packageDropdownToggle" type="button" aria-expanded="false">Packages <span class="arrow">▼</span></button>
+      <div class="dropdown-menu" id="packageDropdown"><a href="{% url 'packages' %}">All Packages</a></div>
+    </div>
+    <a href="{% url 'legacy_blog' %}">Travel Guide</a><a href="{% url 'legacy_contact' %}">Contact</a>
+    {% if request.user.is_authenticated %}<a class="account-btn" href="{% url 'legacy_profile' %}">My Account</a>{% else %}<button aria-haspopup="dialog" class="account-btn auth-trigger" type="button">My Account</button>{% endif %}
+  </div>
+</div></nav>
+
+<section class="pagehero"><div class="container"><span class="section-tag">{{ tour.destination.name }}</span><h1>{{ tour.title }}</h1><p>{{ tour.nights }} Nights · Hotel · Transfer · Sightseeing</p></div></section>
+<section class="section"><div class="container grid g2">
+  <div>
+    {% if tour.image %}<img src="{{ tour.image.url }}" alt="{{ tour.title }}" style="width:100%;border-radius:18px">{% elif tour.destination.image %}<img src="{{ tour.destination.image.url }}" alt="{{ tour.title }}" style="width:100%;border-radius:18px">{% else %}<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" alt="{{ tour.destination.name }}" style="width:100%;border-radius:18px">{% endif %}
+    <h2>Package overview</h2>
+    <p>{{ tour.description|default:tour.short_description|default:"A memorable journey designed for comfortable and meaningful travel." }}</p>
+    <h2>Day-wise itinerary</h2>
+    {% for day in tour.itinerary.all %}<div class="panel pad"><h3>Day {{ day.day_number }} — {{ day.title }}</h3><p>{{ day.description }}</p></div><br>{% empty %}<div class="panel pad"><p>The detailed itinerary will be shared with you after booking.</p></div>{% endfor %}
+  </div>
+  <aside class="panel pad" style="height:max-content"><span class="tag">{{ tour.destination.name }}</span><h2>₹{{ tour.price }}</h2><p>per person · {{ tour.nights }} nights</p>
+    <a class="btn" href="{% url 'booking' %}?tour={{ tour.slug }}" style="width:100%">Book Now</a><br><br>
+    <a class="btn outline" href="{% url 'custom_trip' %}" style="width:100%">Send Enquiry</a>
+  </aside>
+</div></section>
+<script src="{% static 'assets/js/main.js' %}"></script>
+</body></html>
